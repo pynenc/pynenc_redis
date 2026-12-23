@@ -1,3 +1,6 @@
+import os
+import signal
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
@@ -42,3 +45,24 @@ def app_instance(
     """
     app = app_instance_builder.build()
     yield app
+
+
+def pytest_sessionfinish() -> None:
+    """
+    Kill the workers orphaned by tests that kill their runner.
+
+    On Linux, Python waits at exit for its resource tracker, and the tracker
+    waits for every forked process. An orphan would keep pytest from exiting.
+    An orphan has the command line of this process and process 1 as its parent.
+    """
+    own = Path("/proc/self/cmdline")
+    if not own.exists():
+        return
+    for path in Path("/proc").glob("[0-9]*"):
+        try:
+            parent = int((path / "stat").read_text().rpartition(")")[2].split()[1])
+            same = (path / "cmdline").read_bytes() == own.read_bytes()
+            if parent == 1 and same and int(path.name) != os.getpid():
+                os.kill(int(path.name), signal.SIGKILL)
+        except OSError:
+            continue
