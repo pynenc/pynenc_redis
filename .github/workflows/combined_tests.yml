@@ -77,7 +77,7 @@ jobs:
         # If the tests do not end, Python prints where each thread is stuck.
         env:
           PYTHONFAULTHANDLER: "1"
-        run: uv run timeout -s ABRT 1500 coverage run -m pytest tests/integration
+        run: uv run timeout -s ABRT 900 coverage run -m pytest tests/integration
 
       - run: uv run coverage report
       - run: uv run coverage html --show-contexts --title "Integration Test Coverage for ${{ github.sha }}"
