@@ -451,30 +451,32 @@ class RedisOrchestrator(BaseOrchestrator):
         """
         Perform atomic status transition with validation.
 
-        Uses Redis transactions to ensure atomic updates with ownership validation.
+        The status key is watched from the read to the write. If another process
+        changes it in between, the new status is read and validated again.
         """
-        # Get current status record
-        current_record = self.get_invocation_status_record(invocation_id)
-
-        # Validate and compute new record
-        new_record = status_record_transition(current_record, status, runner_id)
-
-        # Use Redis transaction for atomic update
-        pipeline = self.client.pipeline(transaction=True)
-
-        # Remove from old status set
-        pipeline.srem(
-            self.key.status_to_invocations(current_record.status), invocation_id
-        )
-
-        # Add to new status set and update status record
-        pipeline.sadd(self.key.status_to_invocations(new_record.status), invocation_id)
-        pipeline.set(
-            self.key.invocation_to_status(invocation_id),
-            json.dumps(new_record.to_json()),
-        )
-
-        pipeline.execute()
+        status_key = self.key.invocation_to_status(invocation_id)
+        while True:
+            with self.client.pipeline(transaction=True) as pipe:
+                try:
+                    pipe.watch(status_key)
+                    current_record = self.get_invocation_status_record(invocation_id)
+                    new_record = status_record_transition(
+                        current_record, status, runner_id
+                    )
+                    pipe.multi()
+                    pipe.srem(
+                        self.key.status_to_invocations(current_record.status),
+                        invocation_id,
+                    )
+                    pipe.sadd(
+                        self.key.status_to_invocations(new_record.status),
+                        invocation_id,
+                    )
+                    pipe.set(status_key, json.dumps(new_record.to_json()))
+                    pipe.execute()
+                    break
+                except redis.WatchError:
+                    continue
 
         self.app.logger.debug(
             f"Transitioned invocation {invocation_id} from {current_record.status} to {status}"

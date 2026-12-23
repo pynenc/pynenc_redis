@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 - 2026-12-23
+
+### Fixed
+
+- A task killed while its thread finished could go from `killed` to `success`,
+  because two processes could change its status at the same time.
+
 ## 0.4.0 - 2026-08-31
 
 ### Added
