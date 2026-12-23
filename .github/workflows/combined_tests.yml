@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11.7"
+          python-version: "3.12"
 
       - name: Cache uv
         uses: actions/cache@v4
@@ -54,7 +54,8 @@ jobs:
 
   integration-tests:
     runs-on: ubuntu-latest
-    container: python:3.11.7
+    timeout-minutes: 40
+    container: python:3.12
     steps:
       - uses: actions/checkout@v4
 
@@ -73,7 +74,10 @@ jobs:
         run: uv sync --group tests --group monitor
 
       - name: Run integration tests with coverage
-        run: uv run coverage run -m pytest tests/integration
+        # If the tests do not end, Python prints where each thread is stuck.
+        env:
+          PYTHONFAULTHANDLER: "1"
+        run: uv run timeout -s ABRT 900 coverage run -m pytest tests/integration
 
       - run: uv run coverage report
       - run: uv run coverage html --show-contexts --title "Integration Test Coverage for ${{ github.sha }}"
@@ -108,7 +112,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11.7"
+          python-version: "3.12"
 
       - name: Install dependencies
         run: uv sync --group tests --group monitor

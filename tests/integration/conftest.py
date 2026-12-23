@@ -1,4 +1,8 @@
-from typing import TYPE_CHECKING
+import os
+import signal
+from multiprocessing import resource_tracker
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from docker.errors import DockerException
@@ -42,3 +46,26 @@ def app_instance(
     """
     app = app_instance_builder.build()
     yield app
+
+
+def pytest_sessionfinish() -> None:
+    """
+    Kill the workers left by tests that kill their runner.
+
+    On Linux, Python waits at exit for its resource tracker, and the tracker
+    waits until every process that holds its pipe has ended. A worker that
+    outlives its runner would keep pytest from exiting.
+    """
+    tracker: Any = vars(resource_tracker)["_resource_tracker"]
+    if tracker._fd is None or not Path("/proc/self/fd").exists():
+        return
+    pipe = os.readlink(f"/proc/self/fd/{tracker._fd}")
+    for process in Path("/proc").glob("[0-9]*"):
+        pid = int(process.name)
+        try:
+            if pid not in (os.getpid(), tracker._pid) and any(
+                os.readlink(fd) == pipe for fd in (process / "fd").iterdir()
+            ):
+                os.kill(pid, signal.SIGKILL)
+        except OSError:
+            continue
