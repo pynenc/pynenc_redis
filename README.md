@@ -12,10 +12,10 @@
     <a href="https://pypi.org/project/pynenc-redis" target="_blank">
         <img src="https://img.shields.io/pypi/pyversions/pynenc-redis.svg?color=%2334D058" alt="Supported Python versions">
     </a>
-    <a href="https://github.com/pynenc/pynenc-redis/commits/main">
+    <a href="https://github.com/pynenc/pynenc_redis/commits/main">
         <img src="https://img.shields.io/github/last-commit/pynenc/pynenc-redis" alt="GitHub last commit">
     </a>
-    <a href="https://github.com/pynenc/pynenc-redis/blob/main/LICENSE">
+    <a href="https://github.com/pynenc/pynenc_redis/blob/main/LICENSE">
         <img src="https://img.shields.io/github/license/pynenc/pynenc-redis" alt="GitHub license">
     </a>
 </p>
@@ -26,7 +26,7 @@
 
 **Pynenc Documentation**: <a href="https://docs.pynenc.org" target="_blank">https://docs.pynenc.org</a>
 
-**Source Code**: <a href="https://github.com/pynenc/pynenc-redis" target="_blank">https://github.com/pynenc/pynenc-redis</a>
+**Source Code**: <a href="https://github.com/pynenc/pynenc_redis" target="_blank">https://github.com/pynenc/pynenc_redis</a>
 
 ---
 
@@ -156,8 +156,8 @@ PYNENC__REDIS__REDIS_DB=0
 
 ## Related Plugins
 
-- **[pynenc-mongodb](https://github.com/pynenc/pynenc-mongodb)**: Full-stack MongoDB backend
-- **[pynenc-rabbitmq](https://github.com/pynenc/pynenc-rabbitmq)**: RabbitMQ broker (pairs with Redis for state/orchestrator/triggers)
+- **[pynenc-mongodb](https://github.com/pynenc/pynenc_mongo)**: Full-stack MongoDB backend
+- **[pynenc-rabbitmq](https://github.com/pynenc/pynenc_rabbitmq)**: RabbitMQ broker (pairs with Redis for state/orchestrator/triggers)
 
 ## License
 

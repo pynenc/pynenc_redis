@@ -83,7 +83,7 @@ How the plugin uses Redis: connection pooling, key naming convention, atomic ope
 ---
 
 Part of the **[Pynenc](https://pynenc.readthedocs.io/) ecosystem** ·
-[MongoDB Plugin](https://pynenc-mongodb.readthedocs.io/) ·
+[MongoDB Plugin](https://pynenc-mongo.readthedocs.io/) ·
 [RabbitMQ Plugin](https://pynenc-rabbitmq.readthedocs.io/)
 
 ```{toctree}
@@ -109,6 +109,6 @@ apidocs/index.rst
 :caption: Pynenc Ecosystem
 
 Pynenc Docs <https://pynenc.readthedocs.io/>
-MongoDB Plugin <https://pynenc-mongodb.readthedocs.io/>
+MongoDB Plugin <https://pynenc-mongo.readthedocs.io/>
 RabbitMQ Plugin <https://pynenc-rabbitmq.readthedocs.io/>
 ```
