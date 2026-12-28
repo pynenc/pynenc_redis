@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/pynenc/pynenc/main/docs/_static/logo.png" alt="Pynenc" width="300">
+  <img src="https://raw.githubusercontent.com/pynenc/pynenc_redis/main/docs/_static/logo.png" alt="Pynenc" width="300">
 </p>
 <h1 align="center">Pynenc Redis Plugin</h1>
 <p align="center">
