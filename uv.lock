@@ -1035,7 +1035,7 @@ wheels = [
 
 [[package]]
 name = "pynenc"
-version = "0.4.0"
+version = "0.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cistell" },
@@ -1044,9 +1044,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2e/08/0b002cac249570d056f54ff8a0ac1a2653365e6659764c1cacd276fa8ac0/pynenc-0.4.0.tar.gz", hash = "sha256:742eec1a6ab8c172deb9ff6c61e004f396d45750834a140cc351415446a384a5", size = 4944015, upload-time = "2026-09-03T05:39:07.595Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/05/e2/0e27c0daf3375b1872ccc0c5cad809dd70bc4309a4ffc547d77f7de42ef1/pynenc-0.4.1.tar.gz", hash = "sha256:a5e6493a9b72f8f7cbcf60071d46fec4fa1cef21552eae870595959d759e37bf", size = 4463236, upload-time = "2026-12-28T23:57:57.675Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ac/a0/f0e5833e14e213a1520c68b696edbfc51539b2722234aea7080a32225e6d/pynenc-0.4.0-py3-none-any.whl", hash = "sha256:a81fbcc544ec1f619f8af1a287f2bdd524729a29e762c7e2bb68658cb99b1f26", size = 1254977, upload-time = "2026-09-03T05:39:05.295Z" },
+    { url = "https://files.pythonhosted.org/packages/27/6b/92a44be779bd4b7514edc91772fa016af906e25044ad39a2e60532ec0a29/pynenc-0.4.1-py3-none-any.whl", hash = "sha256:8469b51b0f3ff9f4981a8a9551316eb8473b353cb605485fe8471b7b0924af0d", size = 1010151, upload-time = "2026-12-28T23:57:56.092Z" },
 ]
 
 [package.optional-dependencies]
@@ -1145,7 +1145,7 @@ docs = [
     { name = "sphinx-inline-tabs", specifier = ">=2023.4.21" },
 ]
 monitor = [{ name = "pynenc", extras = ["monitor"], specifier = ">=0.4.0" }]
-tests = [{ name = "pynenc", extras = ["tests"], specifier = ">=0.4.0" }]
+tests = [{ name = "pynenc", extras = ["tests"], specifier = ">=0.4.1" }]
 
 [[package]]
 name = "pytest"
