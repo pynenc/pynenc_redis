@@ -52,7 +52,7 @@ dev = [
     "psutil>=7.0.0",
 ]
 tests = [
-    "pynenc[tests]>=0.4.0",
+    "pynenc[tests]>=0.4.1",
 ]
 monitor = [
     "pynenc[monitor]>=0.4.0",
